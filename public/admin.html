@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Make a Link</title>
+  <style>
+    body { font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial; margin: 24px; }
+    input { padding: 8px; width: 300px; }
+    button { padding: 8px 12px; margin-left: 8px; }
+    code, input { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .row { margin: 12px 0; }
+  </style>
+</head>
+<body>
+  <h1>Create a single link for texting</h1>
+  <div class="row">
+    <label>Game name → </label>
+    <input id="g" placeholder="Enter game (e.g., Cascadia)">
+    <button id="go">Make Link</button>
+  </div>
+  <div class="row">
+    <p>Owner sign-in (one-time): <a href="/login">/login</a></p>
+  </div>
+  <div class="row">
+    <p>Link:</p>
+    <code id="out"></code>
+    <button id="copy" hidden>Copy</button>
+  </div>
+  <script>
+    const base = location.origin;
+    const out = document.getElementById('out');
+    const btn = document.getElementById('copy');
+    document.getElementById('go').onclick = () => {
+      const game = document.getElementById('g').value.trim();
+      const link = `${base}/?game=${encodeURIComponent(game)}`;
+      out.textContent = link;
+      btn.hidden = false;
+    };
+    btn.onclick = async () => {
+      try { await navigator.clipboard.writeText(out.textContent); btn.textContent = "Copied!"; setTimeout(()=>btn.textContent="Copy",1200);} catch {}
+    };
+  </script>
+</body>
+</html>
